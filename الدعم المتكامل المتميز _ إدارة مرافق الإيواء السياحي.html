@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/ROCON/Downloads/website.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدعم المتكامل المتميز | إدارة مرافق الإيواء السياحي</title>
+<link href="./الدعم المتكامل المتميز _ إدارة مرافق الإيواء السياحي_files/css2" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --navy:   #1B3A5C;
+  --navy2:  #22507A;
+  --blue:   #3A7CA5;
+  --lblue:  #A8C8E8;
+  --white:  #FFFFFF;
+  --dgray:  #262626;
+  --mgray:  #333333;
+  --lgray:  #F2F4F6;
+  --border: rgba(168,200,232,0.25);
+  --nav-h:  68px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--lgray);
+  color: var(--dgray);
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+  background: transparent;
+}
+#navbar.scrolled {
+  background: rgba(13, 25, 40, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+}
+.nav-brand {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.nav-brand span {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.65rem;
+  color: var(--lblue);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.78);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 0; height: 2px;
+  background: var(--lblue);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--blue);
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 3px;
+  font-weight: 700 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--navy2) !important; }
+.nav-cta::after { display: none !important; }
+
+/* hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  background: none;
+  border: none;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* mobile menu */
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: var(--nav-h); right: 0; left: 0;
+  background: rgba(13,25,40,0.97);
+  backdrop-filter: blur(14px);
+  padding: 24px 40px 32px;
+  gap: 20px;
+  z-index: 999;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding-bottom: 16px;
+}
+.nav-mobile a:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background: var(--dgray);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(58,124,165,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(27,58,92,0.55) 0%, transparent 60%);
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.05;
+  background-image:
+    repeating-linear-gradient(45deg, var(--lblue) 0, var(--lblue) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-45deg, var(--lblue) 0, var(--lblue) 1px, transparent 0, transparent 50%);
+  background-size: 30px 30px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+.badge {
+  display: inline-block;
+  border: 1px solid rgba(168,200,232,0.45);
+  color: var(--lblue);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  padding: 7px 20px;
+  border-radius: 2px;
+  margin-bottom: 32px;
+  background: rgba(58,124,165,0.1);
+  animation: fadeDown 0.8s ease both;
+}
+.hero-logo {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  animation: fadeDown 0.9s ease 0.1s both;
+}
+.hero-logo span { color: var(--lblue); display: block; }
+.hero-divider {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lblue), transparent);
+  margin: 28px auto;
+  animation: fadeIn 1s ease 0.3s both;
+}
+.hero-tagline {
+  font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+  color: rgba(255,255,255,0.72);
+  line-height: 1.9;
+  max-width: 620px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1s ease 0.55s both;
+  margin-bottom: 48px;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--lblue);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.48);
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1s ease 0.7s both;
+}
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: background 0.25s, transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--navy2); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.25s, border-color 0.25s, transform 0.2s;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.07); border-color: var(--lblue); transform: translateY(-2px); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2.5s ease infinite;
+}
+.scroll-hint::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, rgba(168,200,232,0.5));
+}
+
+/* ═══════════════════════════════════════════
+   VALUE STRIP
+═══════════════════════════════════════════ */
+.value-strip {
+  background: var(--navy);
+  padding: 18px 40px;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.value-item {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.value-item::before { content: '✦'; font-size: 0.55rem; color: var(--lblue); }
+
+/* ═══════════════════════════════════════════
+   SHARED SECTION
+═══════════════════════════════════════════ */
+.section-wrap { width: 100%; }
+.section { padding: 90px 40px; max-width: 1120px; margin: 0 auto; }
+.section-tag {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--navy);
+  margin-bottom: 14px;
+  font-weight: 900;
+}
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  font-weight: 700;
+  color: var(--dgray);
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+.section-sub {
+  color: #556677;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  max-width: 580px;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+.services-wrap { background: var(--white); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2px;
+  margin-top: 56px;
+  background: #C0D4E8;
+}
+.service-card {
+  background: var(--white);
+  padding: 44px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--navy);
+  transition: width 0.4s ease;
+}
+.service-card:hover { background: var(--lgray); }
+.service-card:hover::after { width: 100%; }
+.service-num {
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(27,58,92,0.14);
+  line-height: 1;
+  margin-bottom: 14px;
+  font-family: 'Georgia', serif;
+}
+.service-icon { font-size: 2.1rem; margin-bottom: 18px; display: block; }
+.service-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.service-desc {
+  color: #556677;
+  font-size: 0.86rem;
+  line-height: 1.9;
+}
+.service-features { margin-top: 18px; list-style: none; }
+.service-features li {
+  font-size: 0.81rem;
+  color: #445566;
+  padding: 5px 0;
+  padding-right: 18px;
+  position: relative;
+}
+.service-features li::before {
+  content: '—';
+  position: absolute;
+  right: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   PACKAGES
+═══════════════════════════════════════════ */
+.packages-wrap { background: var(--mgray); }
+.packages-wrap .section-title { color: var(--white); }
+.packages-wrap .section-sub  { color: rgba(255,255,255,0.52); }
+.packages-wrap .section-tag  { color: var(--lblue); }
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+.pkg-card {
+  border: 1px solid rgba(255,255,255,0.09);
+  padding: 42px 30px;
+  border-radius: 4px;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+  background: rgba(255,255,255,0.04);
+}
+.pkg-card:hover { border-color: rgba(168,200,232,0.5); transform: translateY(-4px); }
+.pkg-card.featured {
+  border-color: var(--lblue);
+  background: rgba(58,124,165,0.1);
+}
+.pkg-badge {
+  position: absolute;
+  top: -12px; right: 26px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  letter-spacing: 2px;
+  border-radius: 2px;
+}
+.pkg-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.pkg-price {
+  font-family: 'Georgia', serif;
+  font-size: 2.1rem;
+  color: var(--lblue);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.pkg-price-note {
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 26px;
+}
+.pkg-list { list-style: none; }
+.pkg-list li {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.72);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-right: 22px;
+  position: relative;
+}
+.pkg-list li::before {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  color: var(--lblue);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+.why-wrap { background: var(--white); }
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 56px;
+}
+.why-items { display: flex; flex-direction: column; gap: 30px; }
+.why-item { display: flex; gap: 18px; align-items: flex-start; }
+.why-icon-box {
+  width: 52px; height: 52px;
+  background: #E5EFF8;
+  border: 1px solid rgba(27,58,92,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+.why-item:hover .why-icon-box { background: #D0E4F5; }
+.why-text h4 {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.why-text p {
+  font-size: 0.82rem;
+  color: #556677;
+  line-height: 1.85;
+}
+.why-visual {
+  background: var(--navy);
+  border-radius: 4px;
+  padding: 48px 40px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.why-visual::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(58,124,165,0.2), transparent 70%);
+}
+.why-visual-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.55rem;
+  color: var(--lblue);
+  margin-bottom: 28px;
+  position: relative;
+  font-weight: 700;
+}
+.compliance-items { display: flex; flex-direction: column; gap: 16px; }
+.compliance-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.87rem;
+  color: rgba(255,255,255,0.82);
+  transition: color 0.2s;
+}
+.compliance-item:hover { color: var(--white); }
+.compliance-dot {
+  width: 8px; height: 8px;
+  background: var(--lblue);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT SECTION
+═══════════════════════════════════════════ */
+.contact-wrap {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.contact-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 0, transparent 50%);
+  background-size: 22px 22px;
+}
+.contact-wrap .section-title { color: var(--white); }
+.contact-wrap .section-sub   { color: rgba(255,255,255,0.6); }
+.contact-wrap .section-tag   { color: var(--lblue); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-top: 56px;
+  position: relative;
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(168,200,232,0.2);
+  border-radius: 4px;
+  padding: 20px 24px;
+  transition: background 0.3s, border-color 0.3s, transform 0.25s;
+}
+.contact-card:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: var(--lblue);
+  transform: translateX(-4px);
+}
+.contact-card-icon {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+}
+.contact-card-body {}
+.contact-card-label {
+  font-size: 0.72rem;
+  color: var(--lblue);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.contact-card-value {
+  font-size: 1rem;
+  color: var(--white);
+  font-weight: 700;
+  direction: ltr;
+  text-align: right;
+}
+.contact-card-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+}
+
+.contact-cta-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(168,200,232,0.18);
+  border-radius: 4px;
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.contact-cta-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.7rem;
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.contact-cta-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.85;
+}
+.contact-cta-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cta-btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.25s, transform 0.2s;
+  text-align: center;
+}
+.cta-btn-full.phone {
+  background: var(--blue);
+  color: var(--white);
+}
+.cta-btn-full.phone:hover { background: #2d6b93; transform: translateY(-2px); }
+.cta-btn-full.whatsapp {
+  background: #1FAE5A;
+  color: var(--white);
+}
+.cta-btn-full.whatsapp:hover { background: #189649; transform: translateY(-2px); }
+.cta-btn-full.email {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(168,200,232,0.3);
+  color: var(--white);
+}
+.cta-btn-full.email:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: #111;
+  padding: 48px 40px 32px;
+  color: rgba(255,255,255,0.28);
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+.footer-brand {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--lblue);
+  display: block;
+  margin-bottom: 8px;
+}
+.footer-bottom {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+  text-align: center;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.2s;
+}
+.footer-contact-item:hover { color: var(--lblue); }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .why-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-links { text-align: right; }
+}
+@media (max-width: 700px) {
+  #navbar { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .section { padding: 60px 20px; }
+  .value-strip { gap: 16px; padding: 16px 20px; }
+  .hero-stats { gap: 28px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: 1fr; }
+  footer { padding: 40px 20px 24px; }
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav id="navbar" class="">
+  <div class="nav-brand">
+    الدعم المتكامل المتميز
+    <span>إدارة مرافق الإيواء السياحي</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/ROCON/Downloads/website.html#services" style="">خدماتنا</a></li>
+    <li><a href="file:///C:/Users/ROCON/Downloads/website.html#packages" style="">الباقات</a></li>
+    <li><a href="file:///C:/Users/ROCON/Downloads/website.html#why" style="">لماذا نحن</a></li>
+    <li><a href="file:///C:/Users/ROCON/Downloads/website.html#contact" class="nav-cta" style="">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- mobile menu -->
+<div class="nav-mobile" id="navMobile">
+  <a href="file:///C:/Users/ROCON/Downloads/website.html#services" onclick="closeMobile()">خدماتنا</a>
+  <a href="file:///C:/Users/ROCON/Downloads/website.html#packages" onclick="closeMobile()">الباقات والأسعار</a>
+  <a href="file:///C:/Users/ROCON/Downloads/website.html#why" onclick="closeMobile()">لماذا نحن</a>
+  <a href="file:///C:/Users/ROCON/Downloads/website.html#contact" onclick="closeMobile()">تواصل معنا</a>
+  <a href="tel:0591900430">📞 0591900430</a>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="badge">مرخّص من وزارة السياحة</div>
+    <h1 class="hero-logo">
+      الدعم المتكامل المتميز
+      <span>لإدارة مرافق الإيواء السياحي</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      نحوّل شقتك إلى مصدر دخل احترافي — بدون أي جهد منك.<br>
+      إدارة كاملة، تراخيص نظامية، وإشغال أعلى.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <div class="stat-label">حزم خدمات متكاملة</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <div class="stat-label">دعم وإدارة مستمرة</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <div class="stat-label">امتثال لاشتراطات السياحة</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="file:///C:/Users/ROCON/Downloads/website.html#services" class="btn-primary">اكتشف خدماتنا ↓</a>
+      <a href="file:///C:/Users/ROCON/Downloads/website.html#contact" class="btn-outline">تواصل معنا الآن</a>
+    </div>
+  </div>
+  <div class="scroll-hint">اسحب للأسفل</div>
+</section>
+
+<!-- VALUE STRIP -->
+<div class="value-strip">
+  <div class="value-item">نظافة احترافية</div>
+  <div class="value-item">صيانة فورية</div>
+  <div class="value-item">تسويق رقمي عالمي</div>
+  <div class="value-item">استخراج التراخيص</div>
+  <div class="value-item">تقارير مالية شهرية</div>
+</div>
+
+<!-- ══════════════════ SERVICES ══════════════════ -->
+<div class="section-wrap services-wrap" id="services">
+  <div class="section">
+    <div class="section-tag reveal visible">✦ خدماتنا</div>
+    <h2 class="section-title reveal reveal-delay-1 visible">كل ما تحتاجه تحت سقف واحد</h2>
+    <p class="section-sub reveal reveal-delay-2 visible">أربع حزم خدمات مصمّمة لتحويل ملكيتك العقارية إلى مرفق إيواء سياحي مربح ونظامي.</p>
+    <div class="services-grid">
+
+      <div class="service-card reveal reveal-delay-1 visible">
+        <div class="service-num">1</div>
+        <span class="service-icon">🛎️</span>
+        <h3 class="service-title">النظافة والتجهيز والتعطير</h3>
+        <p class="service-desc">تنظيف احترافي بعد كل إخلاء وفق بروتوكولات الضيافة الفندقية.</p>
+        <ul class="service-features">
+          <li>تبديل وغسيل ملايات الأسرة والمناشف</li>
+          <li>تجديد المواد الاستهلاكية (شامبو، مياه، صابون، مناديل)</li>
+          <li>تعقيم الأسطح وتنظيف المطبخ والحمامات</li>
+          <li>تجهيز وتعطير الوحدة لاستقبال الضيوف القادمين</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2 visible">
+        <div class="service-num">2</div>
+        <span class="service-icon">👷</span>
+        <h3 class="service-title">الصيانة الشاملة</h3>
+        <p class="service-desc">فريق متخصص لإصلاح الأعطال بسرعة قبل أن تؤثر على تقييم ضيوفك.</p>
+        <ul class="service-features">
+          <li>أعطال الكهرباء والإنارة</li>
+          <li>إصلاح السباكة وإيقاف التسربات</li>
+          <li>إصلاح الأثاث والتجهيزات</li>
+          <li>صيانة الدهانات والتشطيبات</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3 visible">
+        <div class="service-num">3</div>
+        <span class="service-icon">📲</span>
+        <h3 class="service-title">التسويق والتشغيل</h3>
+        <p class="service-desc">نضع وحدتك على أبرز منصات التأجير العالمية ونتولى كل تفاصيل العملاء.</p>
+        <ul class="service-features">
+          <li>إدراج على Airbnb وBooking وAgoda وGathern</li>
+          <li>تسعير ديناميكي لأعلى عائد</li>
+          <li>تنسيق الدخول والخروج (Check-in/out)</li>
+          <li>التواصل مع المستأجرين</li>
+          <li>التسويق الهاتفي والتعاقد مع الشركات السياحية</li>
+          <li>تقارير مالية شهرية مفصّلة</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4 visible">
+        <div class="service-num">4</div>
+        <span class="service-icon">🏛️</span>
+        <h3 class="service-title">التأهيل والتراخيص</h3>
+        <p class="service-desc">نجهّز وحدتك من الصفر وفق اشتراطات وزارة السياحة ونستخرج التصاريح نيابةً عنك.</p>
+        <ul class="service-features">
+          <li>تأثيث وتجهيز حسب معايير السياحة</li>
+          <li>استخراج ترخيص مرفق الإيواء</li>
+          <li>التسجيل في المنصات الرسمية</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PACKAGES ══════════════════ -->
+<div class="section-wrap packages-wrap" id="packages">
+  <div class="section">
+    <div class="section-tag reveal visible">الباقات والأسعار</div>
+    <h2 class="section-title reveal reveal-delay-1 visible">اختر ما يناسب احتياجك</h2>
+    <p class="section-sub reveal reveal-delay-2 visible">باقات مرنة تناسب مالك الشقة الواحدة حتى المستثمر متعدد الوحدات.</p>
+    <div class="packages-grid">
+
+      <div class="pkg-card reveal reveal-delay-1 visible">
+        <div class="pkg-name">باقة التشغيل الأساسية</div>
+        <div class="pkg-price" style="font-size:1.6rem;">50 ريال / غرفة</div>
+        <div class="pkg-price-note">شامل المواد الاستهلاكية</div>
+        <ul class="pkg-list">
+          <li>نظافة احترافية بعد كل إخلاء</li>
+          <li>تبديل الملايات والمناشف</li>
+          <li>تجديد المواد الاستهلاكية</li>
+          <li>صيانة طارئة للأعطال</li>
+        </ul>
+      </div>
+
+      <div class="pkg-card featured reveal reveal-delay-2 visible">
+        <div class="pkg-badge">الأكثر طلباً</div>
+        <div class="pkg-name">باقة الإدارة الكاملة</div>
+        <div class="pkg-price">40%</div>
+        <div class="pkg-price-note">من الإيرادات الإجمالية — شامل كل شيء</div>
+        <ul class="pkg-list">
+          <li>كل خدمات الباقة الأساسية</li>
+          <li>تسويق على منصات عالمية ومحلية</li>
+          <li>تسعير ديناميكي ذكي</li>
+          <li>إدارة Check-in / Check-out</li>
+          <li>تقارير مالية شهرية</li>
+          <li>صيانة شاملة دورية وطارئة</li>
+        </ul>
+      </div>
+
+      <div class="pkg-card reveal reveal-delay-3 visible">
+        <div class="pkg-name">باقة التأهيل الكامل</div>
+        <ul class="pkg-list" style="margin-top:14px;">
+          <li>تأثيث وتجهيز الوحدة</li>
+          <li>استخراج ترخيص مرفق الإيواء</li>
+          <li>التسجيل في المنصات الرسمية</li>
+          <li>استشارة متطلبات وزارة السياحة</li>
+          <li>تسليم وحدة جاهزة للتأجير</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ WHY US ══════════════════ -->
+<div class="section-wrap why-wrap" id="why">
+  <div class="section">
+    <div class="section-tag reveal visible">✦ لماذا نحن</div>
+    <h2 class="section-title reveal reveal-delay-1 visible">شريكك الموثوق في عالم الإيواء السياحي</h2>
+    <div class="why-grid">
+      <div class="why-items reveal reveal-delay-1 visible">
+        <div class="why-item">
+          <div class="why-icon-box">⚖️</div>
+          <div class="why-text">
+            <h4>امتثال نظامي كامل</h4>
+            <p>نعمل وفق أحكام لائحة إدارة مرافق الضيافة السياحية ودليل الخدمات الصادر عن وزارة السياحة.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-box">📊</div>
+          <div class="why-text">
+            <h4>تقارير مالية شفافة</h4>
+            <p>تقرير شهري مفصّل بكل حجز وإيراد ومصروف — تعرف أين يذهب كل ريال.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-box">🌐</div>
+          <div class="why-text">
+            <h4>وصول عالمي</h4>
+            <p>نضع وحدتك أمام ملايين المسافرين عبر أبرز منصات التأجير العالمية والمحلية.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-box">🔑</div>
+          <div class="why-text">
+            <h4>إدارة بدون تدخّل</h4>
+            <p>أنت تستلم التحويل البنكي شهرياً — نحن نتولى كل التفاصيل اليومية.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2 visible">
+        <div class="why-visual-title">التزامنا بالجودة</div>
+        <div class="compliance-items">
+          <div class="compliance-item">
+            <div class="compliance-dot"></div>
+            <span>استيفاء معايير لائحة الضيافة السياحية</span>
+          </div>
+          <div class="compliance-item">
+            <div class="compliance-dot"></div>
+            <span>فريق مدرّب على بروتوكولات الضيافة الفندقية</span>
+          </div>
+          <div class="compliance-item">
+            <div class="compliance-dot"></div>
+            <span>الرد على الضيوف فوراً على مدار الساعة</span>
+          </div>
+          <div class="compliance-item">
+            <div class="compliance-dot"></div>
+            <span>تقييمات موثّقة وإدارة سمعة المرفق</span>
+          </div>
+          <div class="compliance-item">
+            <div class="compliance-dot"></div>
+            <span>عقود واضحة وشفافة مع أصحاب الملكيات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<div class="section-wrap contact-wrap" id="contact">
+  <div class="section">
+    <div class="section-tag reveal visible">✦ تواصل معنا</div>
+    <h2 class="section-title reveal reveal-delay-1 visible">هل شقتك جاهزة لتدرّ عليك دخلاً؟</h2>
+    <p class="section-sub reveal reveal-delay-2 visible">تواصل معنا اليوم للحصول على تقييم مجاني لوحدتك وعرض سعر مخصّص.</p>
+
+    <div class="contact-grid">
+
+      <!-- Left: contact cards -->
+      <div class="contact-cards reveal reveal-delay-1 visible">
+
+        <a href="tel:0591900430" class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-body">
+            <div class="contact-card-label">اتصل بنا</div>
+            <div class="contact-card-value">0591900430</div>
+            <div class="contact-card-sub">متاحون خلال ساعات العمل</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/966591900430?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82" target="_blank" class="contact-card">
+          <div class="contact-card-icon">💬</div>
+          <div class="contact-card-body">
+            <div class="contact-card-label">واتساب بزنس</div>
+            <div class="contact-card-value">0591900430</div>
+            <div class="contact-card-sub">رد سريع على مدار الساعة</div>
+          </div>
+        </a>
+
+        <a href="mailto:the.isf.2024@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B1%D9%81%D9%82%20%D8%A5%D9%8A%D9%88%D8%A7%D8%A1" class="contact-card">
+          <div class="contact-card-icon">📧</div>
+          <div class="contact-card-body">
+            <div class="contact-card-label">البريد الإلكتروني</div>
+            <div class="contact-card-value" style="font-size:0.85rem;">the.isf.2024@gmail.com</div>
+            <div class="contact-card-sub">للاستفسارات التفصيلية</div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Right: CTA box -->
+      <div class="contact-cta-box reveal reveal-delay-2 visible">
+        <div class="contact-cta-title">احجز تقييمك المجاني الآن</div>
+        <p class="contact-cta-sub">
+          فريقنا جاهز لتقييم وحدتك وتقديم عرض سعر مخصّص بدون التزام.
+          تواصل معنا عبر أيٍّ من القنوات التالية:
+        </p>
+        <div class="contact-cta-btns">
+          <a href="tel:0591900430" class="cta-btn-full phone">
+            📞  اتصل الآن — 0591900430
+          </a>
+          <a href="https://wa.me/966591900430?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82" target="_blank" class="cta-btn-full whatsapp">
+            💬  راسلنا على واتساب
+          </a>
+          <a href="mailto:the.isf.2024@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B1%D9%81%D9%82%20%D8%A5%D9%8A%D9%88%D8%A7%D8%A1" class="cta-btn-full email">
+            📧  the.isf.2024@gmail.com
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-brand">الدعم المتكامل المتميز</span>
+      مكتب خدمات إدارة مرافق الإيواء السياحي<br>
+      مرخّص من وزارة السياحة السعودية
+    </div>
+    <div class="footer-links">
+      <a href="tel:0591900430" class="footer-contact-item">📞 0591900430</a>
+      <a href="https://wa.me/966591900430" target="_blank" class="footer-contact-item">💬 واتساب</a>
+      <a href="mailto:the.isf.2024@gmail.com" class="footer-contact-item">📧 the.isf.2024@gmail.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    جميع الحقوق محفوظة © 1446 هـ — الدعم المتكامل المتميز
+  </div>
+</footer>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+/* --- Navbar scroll effect --- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* --- Mobile menu toggle --- */
+const navToggle  = document.getElementById('navToggle');
+const navMobile  = document.getElementById('navMobile');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navMobile.classList.toggle('open');
+});
+function closeMobile() {
+  navToggle.classList.remove('open');
+  navMobile.classList.remove('open');
+}
+// close on outside click
+document.addEventListener('click', e => {
+  if (!navbar.contains(e.target) && !navMobile.contains(e.target)) closeMobile();
+});
+
+/* --- Scroll reveal --- */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+/* --- Active nav link on scroll --- */
+const sections = document.querySelectorAll('section[id], div[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navAnchors.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--lblue)'
+      : '';
+  });
+});
+</script>
+
+
+</body></html>
